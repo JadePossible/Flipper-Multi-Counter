@@ -26,7 +26,7 @@ typedef struct {
     ViewPort* view_port;
     Gui* gui;
     NotificationApp* notification;
-    FuriMutex** mutex;
+    FuriMutex* mutex;
 
     bool togglelight;
     int count;
@@ -57,10 +57,21 @@ const NotificationSequence sequence_count = {
 
     NULL,
 };
+
 const NotificationSequence sequence_count_buzz = {
 
     // Beep
     &message_note_c7,
+    &message_delay_50,
+    &message_sound_off,
+
+    NULL,
+};
+
+const NotificationSequence sequence_down_count_buzz = {
+
+    // Beep
+    &message_note_c6,
     &message_delay_50,
     &message_sound_off,
 
@@ -330,7 +341,7 @@ int32_t counterapp(void) {
                     c->count--;
                     notification_message(c->notification, &sequence_count);
                     if (c->togglelight == true){
-                    notification_message(c->notification, &sequence_count_buzz);
+                    notification_message(c->notification, &sequence_down_count_buzz);
                     }
                 }
                 else if(c->count2 != 0 && c->player == 2) {
@@ -339,7 +350,7 @@ int32_t counterapp(void) {
                     c->count2--;
                     notification_message(c->notification, &sequence_count);
                     if (c->togglelight == true){
-                    notification_message(c->notification, &sequence_count_buzz);
+                    notification_message(c->notification, &sequence_down_count_buzz);
                     }
                 }
                 else if(c->count3 != 0 && c->player == 3) {
@@ -348,7 +359,7 @@ int32_t counterapp(void) {
                     c->count3--;
                     notification_message(c->notification, &sequence_count);
                     if (c->togglelight == true){
-                    notification_message(c->notification, &sequence_count_buzz);
+                    notification_message(c->notification, &sequence_down_count_buzz);
                     }
                 }
                 else if(c->count4 != 0 && c->player == 4) {
@@ -357,7 +368,7 @@ int32_t counterapp(void) {
                     c->count4--;
                     notification_message(c->notification, &sequence_count);
                     if (c->togglelight == true){
-                    notification_message(c->notification, &sequence_count_buzz);
+                    notification_message(c->notification, &sequence_down_count_buzz);
                     }
                 }
                 break;
